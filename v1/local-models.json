@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "models": [
     {
       "id": "qwen3-4b",
@@ -83,7 +83,8 @@
       "minimumMemoryGB": 8,
       "capabilities": [
         "tools",
-        "structuredOutput"
+        "structuredOutput",
+        "vision"
       ],
       "extraEOSTokens": [
         "<|im_end|>"
@@ -156,7 +157,8 @@
       "minimumMemoryGB": 8,
       "capabilities": [
         "tools",
-        "structuredOutput"
+        "structuredOutput",
+        "vision"
       ],
       "extraEOSTokens": [
         "<turn|>"
@@ -213,7 +215,8 @@
       "minimumMemoryGB": 16,
       "capabilities": [
         "tools",
-        "structuredOutput"
+        "structuredOutput",
+        "vision"
       ],
       "extraEOSTokens": [
         "<turn|>"
@@ -270,7 +273,8 @@
       "minimumMemoryGB": 12,
       "capabilities": [
         "tools",
-        "structuredOutput"
+        "structuredOutput",
+        "vision"
       ],
       "extraEOSTokens": [
         "<|im_end|>"
@@ -348,7 +352,8 @@
       "minimumMemoryGB": 12,
       "capabilities": [
         "tools",
-        "structuredOutput"
+        "structuredOutput",
+        "vision"
       ],
       "extraEOSTokens": [
         "<|im_end|>"

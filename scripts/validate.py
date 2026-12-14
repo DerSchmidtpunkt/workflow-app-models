@@ -19,7 +19,7 @@ import urllib.request
 
 SUPPORTED_FORMAT_VERSION = 1
 PLATFORMS = {"macOS", "iOS"}
-CAPABILITIES = {"tools", "structuredOutput"}
+CAPABILITIES = {"tools", "structuredOutput", "vision"}
 REQUIRED = {
     "id": str, "name": str, "summary": str, "repo": str, "revision": str, "platforms": list,
     "minimumMemoryGB": int, "capabilities": list, "extraEOSTokens": list, "license": str,
