@@ -26,7 +26,8 @@ higher `formatVersion`; `v1/` stays for the app versions that read it.
 | `models[].repo`, `revision` | Hugging Face repository and the full commit hash every file is downloaded from. |
 | `models[].platforms` | `macOS` and/or `iOS` (iOS includes iPadOS). |
 | `models[].minimumMemoryGB` | Installed memory a device needs, in GB as sold. |
-| `models[].capabilities` | `tools`, `structuredOutput`, `vision` (the model reads images; app versions without image support ignore it). |
+| `models[].capabilities` | `tools`, `structuredOutput`, `vision` (the model reads images), `reasoning` (the model can think before it answers, and thinking can be switched on and off). App versions that don't know a capability ignore it. |
+| `models[].defaults` | Optional: how the model writes best, used unless the person or an agent sets something else. Any of `temperature` (0 to 2), `topP` (0.05 to 1) or `topK` (1 to 200, not together with `topP`), `reasoning` (`true`/`false`) and `toolHints` (text added to the instructions of agents with tools; replaces the app's own). App versions without these settings ignore it. |
 | `models[].extraEOSTokens` | End-of-turn tokens the model's config doesn't declare. |
 | `models[].license`, `licenseURL` | The model's license. |
 | `models[].files[]` | `path`, `size` in bytes and lowercase hex `sha256` of every file the app downloads. |

@@ -19,7 +19,12 @@ import urllib.request
 
 SUPPORTED_FORMAT_VERSION = 1
 PLATFORMS = {"macOS", "iOS"}
-CAPABILITIES = {"tools", "structuredOutput", "vision"}
+CAPABILITIES = {"tools", "structuredOutput", "vision", "reasoning"}
+# The optional `defaults` of a model: the allowed types and, for numbers, the range the app accepts.
+DEFAULTS = {
+    "temperature": ((int, float), (0, 2)), "topP": ((int, float), (0.05, 1)), "topK": (int, (1, 200)),
+    "reasoning": (bool, None), "toolHints": (str, None),
+}
 REQUIRED = {
     "id": str, "name": str, "summary": str, "repo": str, "revision": str, "platforms": list,
     "minimumMemoryGB": int, "capabilities": list, "extraEOSTokens": list, "license": str,
@@ -34,6 +39,31 @@ ID = re.compile(r"^[a-z0-9][a-z0-9.\-]*$")
 def safe_path(path):
     parts = path.split("/")
     return bool(path) and not path.startswith("/") and ".." not in parts and "" not in parts
+
+
+def check_defaults(model):
+    """A value of the wrong type would make the app refuse the whole list, so this is strict."""
+    if "defaults" not in model:
+        return []
+    defaults = model["defaults"]
+    if not isinstance(defaults, dict):
+        return ["defaults must be an object"]
+    errors = []
+    for key, value in defaults.items():
+        if key not in DEFAULTS:
+            errors.append(f"defaults: unknown key {key!r}")
+            continue
+        kind, limits = DEFAULTS[key]
+        # In Python True counts as a number, in the list it doesn't.
+        if not isinstance(value, kind) or (isinstance(value, bool) and kind is not bool):
+            errors.append(f"defaults: {key} has the wrong type")
+        elif limits and not limits[0] <= value <= limits[1]:
+            errors.append(f"defaults: {key} must be between {limits[0]} and {limits[1]}")
+    if "topP" in defaults and "topK" in defaults:
+        errors.append("defaults: only one of topP and topK can be set")
+    if defaults.get("reasoning") is True and "reasoning" not in model["capabilities"]:
+        errors.append("defaults: reasoning needs the reasoning capability")
+    return errors
 
 
 def check_offline(catalog):
@@ -68,6 +98,7 @@ def check_offline(catalog):
             errors.append(f"{where}: platforms must be some of {sorted(PLATFORMS)}")
         if not set(model["capabilities"]) <= CAPABILITIES:
             errors.append(f"{where}: unknown capability")
+        errors += [f"{where}: {error}" for error in check_defaults(model)]
         if model["minimumMemoryGB"] < 4:
             errors.append(f"{where}: minimumMemoryGB looks wrong")
         if not model["licenseURL"].startswith("https://"):
