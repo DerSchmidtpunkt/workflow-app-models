@@ -1,11 +1,12 @@
 {
   "formatVersion": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "models": [
     {
       "id": "qwen3-4b",
       "name": "Qwen3 4B",
       "summary": "Good with tools, runs on iPhone and iPad with 8 GB.",
+      "summaries": {"de": "Gut im Umgang mit Tools, läuft auf iPhone und iPad mit 8 GB."},
       "repo": "mlx-community/Qwen3-4B-4bit",
       "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
       "platforms": [
@@ -75,6 +76,7 @@
       "id": "qwen3.5-4b",
       "name": "Qwen3.5 4B",
       "summary": "Newer and more careful with tools than Qwen3 4B, but slower. Runs on iPhone and iPad with 8 GB.",
+      "summaries": {"de": "Neuer und sorgfältiger im Umgang mit Tools als Qwen3 4B, aber langsamer. Läuft auf iPhone und iPad mit 8 GB."},
       "repo": "mlx-community/Qwen3.5-4B-4bit",
       "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
       "platforms": [
@@ -150,6 +152,7 @@
       "id": "gemma4-e2b",
       "name": "Gemma 4 E2B",
       "summary": "Good with tools, needs a little more memory.",
+      "summaries": {"de": "Gut im Umgang mit Tools, braucht etwas mehr Speicher."},
       "repo": "mlx-community/gemma-4-e2b-it-4bit",
       "revision": "238767527555cb75a05732a84dff5d6ba0dd6809",
       "platforms": [
@@ -210,6 +213,7 @@
       "id": "gemma4-e4b",
       "name": "Gemma 4 E4B",
       "summary": "Capable and fast, for Macs with 16 GB.",
+      "summaries": {"de": "Leistungsfähig und schnell, für Macs mit 16 GB."},
       "repo": "mlx-community/gemma-4-e4b-it-4bit",
       "revision": "475b9088d29754a3379866cf5aeb6b41acd313c2",
       "platforms": [
@@ -269,6 +273,7 @@
       "id": "qwen3.5-9b",
       "name": "Qwen3.5 9B",
       "summary": "The most careful with tools in our tests, but slower. For Macs with 12 GB or more.",
+      "summaries": {"de": "In unseren Tests am sorgfältigsten im Umgang mit Tools, aber langsamer. Für Macs mit mindestens 12 GB."},
       "repo": "mlx-community/Qwen3.5-9B-4bit",
       "revision": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
       "platforms": [
@@ -348,6 +353,7 @@
       "id": "qwen3.8-27b",
       "name": "Qwen3.8 27B",
       "summary": "The newest and largest Qwen in the list. Reads images, but the download is about 16 GB. For Macs with 32 GB or more.",
+      "summaries": {"de": "Das neueste und größte Qwen in der Liste. Liest Bilder, der Download ist aber etwa 16 GB groß. Für Macs mit mindestens 32 GB."},
       "repo": "mlx-community/Qwen3.8-27B-4bit",
       "revision": "b935172e4bb5dcd0543774a34748fb92422e3027",
       "platforms": [
@@ -437,6 +443,7 @@
       "id": "bonsai-27b",
       "name": "Bonsai 27B",
       "summary": "Large and thorough with tools, but slow. For Macs and the newest iPhones and iPads with at least 12 GB.",
+      "summaries": {"de": "Groß und gründlich im Umgang mit Tools, aber langsam. Für Macs sowie die neuesten iPhones und iPads mit mindestens 12 GB."},
       "repo": "prism-ml/Bonsai-27B-mlx-1bit",
       "revision": "ef22f239c670078e1507f9769bcaa66657332b96",
       "platforms": [

@@ -66,6 +66,22 @@ def check_defaults(model):
     return errors
 
 
+def check_summaries(model):
+    """The optional translations of `summary`. Strict for the same reason as the defaults."""
+    if "summaries" not in model:
+        return []
+    summaries = model["summaries"]
+    if not isinstance(summaries, dict):
+        return ["summaries must be an object"]
+    errors = []
+    for language, text in summaries.items():
+        if not re.match(r"^[a-z]{2}$", language) or language == "en":
+            errors.append(f"summaries: {language!r} must be a two-letter language code other than en")
+        if not isinstance(text, str) or not text:
+            errors.append(f"summaries: {language} must be a non-empty text")
+    return errors
+
+
 def check_offline(catalog):
     errors = []
     if catalog.get("formatVersion") != SUPPORTED_FORMAT_VERSION:
@@ -98,7 +114,7 @@ def check_offline(catalog):
             errors.append(f"{where}: platforms must be some of {sorted(PLATFORMS)}")
         if not set(model["capabilities"]) <= CAPABILITIES:
             errors.append(f"{where}: unknown capability")
-        errors += [f"{where}: {error}" for error in check_defaults(model)]
+        errors += [f"{where}: {error}" for error in check_defaults(model) + check_summaries(model)]
         if model["minimumMemoryGB"] < 4:
             errors.append(f"{where}: minimumMemoryGB looks wrong")
         if not model["licenseURL"].startswith("https://"):

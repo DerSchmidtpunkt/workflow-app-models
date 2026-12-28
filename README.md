@@ -23,6 +23,7 @@ higher `formatVersion`; `v1/` stays for the app versions that read it.
 | `updated` | Day of the last change, `YYYY-MM-DD`. The app keeps the newer of this list and the one it ships with. |
 | `models[].id` | Stable id that workflows save. Never reused for another model. |
 | `models[].name`, `summary` | Shown in the app's settings. |
+| `models[].summaries` | Optional: `summary` in other languages by two-letter code, such as `{"de": "…"}`. English stays in `summary`. App versions that don't know the field show `summary`. |
 | `models[].repo`, `revision` | Hugging Face repository and the full commit hash every file is downloaded from. |
 | `models[].platforms` | `macOS` and/or `iOS` (iOS includes iPadOS). |
 | `models[].minimumMemoryGB` | Installed memory a device needs, in GB as sold. |
